@@ -73,7 +73,7 @@
           title: cleanText(x.title).slice(0, 80),
           description: cleanText(x.description),
           priority: ["low", "medium", "high"].includes(x.priority) ? x.priority : "medium",
-          date: /^\\d{4}-\\d{2}-\\d{2}$/.test(x.date || "") ? x.date : "",
+          date: /^\d{4}-\d{2}-\d{2}$/.test(x.date || "") ? x.date : "",
           done: Boolean(x.done),
           createdAt: Number(x.createdAt) || Date.now()
         })),
