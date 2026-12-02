@@ -69,7 +69,7 @@ function renderTasks() {
 }
 function renderProjects() {
   const cards = appData.projects.map((project, index) => `<article class="project-card">
-    <div class="project-card-top"><div class="project-symbol symbol-${project.color ?? index % 3}">${escapeHTML(project.title.slice(0,1).toUpperCase())}</div><button class="card-delete" data-action="delete-project" data-id="${escapeHTML(project.id)}" aria-label="Удалить проект">×</button></div>
+    <div class="project-card-top"><div class="project-symbol symbol-${project.color ?? index % 3}">${escapeHTML(project.title.slice(0,1).toUpperCase())}</div><div class="card-controls"><button class="tiny-action" data-action="edit-project" data-id="${escapeHTML(project.id)}" aria-label="Редактировать проект">✎</button><button class="card-delete" data-action="delete-project" data-id="${escapeHTML(project.id)}" aria-label="Удалить проект">×</button></div></div>
     <h3>${escapeHTML(project.title)}</h3><p>${escapeHTML(project.description || "У этого проекта пока нет описания.")}</p>
     <div class="progress-track"><span style="width:${Math.max(0,Math.min(100,Number(project.progress)||0))}%"></span></div>
     <div class="project-card-footer"><span>Прогресс</span><strong>${Math.max(0,Math.min(100,Number(project.progress)||0))}%</strong></div>
@@ -79,7 +79,7 @@ function renderProjects() {
   renderStats();
 }
 function renderNotes() {
-  $("#notesGrid").innerHTML = appData.notes.length ? [...appData.notes].sort((a,b)=>b.createdAt-a.createdAt).map(note => `<article class="note-card"><div class="project-card-top"><span class="note-date">${new Date(note.createdAt).toLocaleDateString("ru-RU",{day:"numeric",month:"long"})}</span><button class="card-delete" data-action="delete-note" data-id="${escapeHTML(note.id)}" aria-label="Удалить заметку">×</button></div><h3>${escapeHTML(note.title)}</h3><p>${escapeHTML(note.description)}</p></article>`).join("") : emptyMarkup("▤", "Заметок пока нет", "Сохрани здесь свою первую мысль.");
+  $("#notesGrid").innerHTML = appData.notes.length ? [...appData.notes].sort((a,b)=>b.createdAt-a.createdAt).map(note => `<article class="note-card"><div class="project-card-top"><span class="note-date">${new Date(note.createdAt).toLocaleDateString("ru-RU",{day:"numeric",month:"long"})}</span><div class="card-controls"><button class="tiny-action" data-action="edit-note" data-id="${escapeHTML(note.id)}" aria-label="Редактировать заметку">✎</button><button class="card-delete" data-action="delete-note" data-id="${escapeHTML(note.id)}" aria-label="Удалить заметку">×</button></div></div><h3>${escapeHTML(note.title)}</h3><p>${escapeHTML(note.description)}</p></article>`).join("") : emptyMarkup("▤", "Заметок пока нет", "Сохрани здесь свою первую мысль.");
 }
 function openModal(type, id = null) {
   modalType = type; editingId = id;
@@ -122,7 +122,7 @@ function saveItem(event) {
     if (editingId) Object.assign(appData.notes.find(item => item.id === editingId), values);
     else appData.notes.unshift({ id: createId("note"), ...values });
   }
-  saveData(); closeModal(); renderAll(); showToast(editingId ? "Изменения сохранены" : "Добавлено!");
+  const wasEditing = Boolean(editingId);\n  saveData(); closeModal(); renderAll(); showToast(wasEditing ? "Изменения сохранены" : "Добавлено!");
 }
 function renderCalendar() {
   const year = calendarDate.getFullYear(), month = calendarDate.getMonth();
@@ -159,7 +159,7 @@ document.addEventListener("click", event => {
     const task = appData.tasks.find(item => item.id === id);
     if (task) { task.done = !task.done; saveData(); renderAll(); }
   }
-  if (name === "edit-task") openModal("task", id);
+  if (name === "edit-task") openModal("task", id);\n  if (name === "edit-project") openModal("project", id);\n  if (name === "edit-note") openModal("note", id);
   if (name === "delete-task" && confirm("Удалить эту задачу?")) { appData.tasks = appData.tasks.filter(item => item.id !== id); saveData(); renderAll(); showToast("Задача удалена"); }
   if (name === "delete-project" && confirm("Удалить этот проект?")) { appData.projects = appData.projects.filter(item => item.id !== id); saveData(); renderAll(); showToast("Проект удалён"); }
   if (name === "delete-note" && confirm("Удалить эту заметку?")) { appData.notes = appData.notes.filter(item => item.id !== id); saveData(); renderAll(); showToast("Заметка удалена"); }
