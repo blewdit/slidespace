@@ -4,6 +4,7 @@ const pageNames = {
   projects: "Проекты",
   notes: "Заметки",
   calendar: "Календарь",
+  assistant: "Помощник",
   settings: "Настройки"
 };
 

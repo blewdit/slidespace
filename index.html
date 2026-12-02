@@ -23,6 +23,7 @@
         <button class="nav-item" data-page="projects"><span class="nav-icon">▦</span>Проекты</button>
         <button class="nav-item" data-page="notes"><span class="nav-icon">▤</span>Заметки</button>
         <button class="nav-item" data-page="calendar"><span class="nav-icon">▦</span>Календарь</button>
+        <button class="nav-item" data-page="assistant"><span class="nav-icon">✦</span>Помощник</button>
       </nav>
       <div class="sidebar-spacer"></div>
       <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Настройки</button>
@@ -90,6 +91,24 @@
           <div class="page-heading-row"><div><div class="eyebrow">ТВОЙ РИТМ</div><h1>Календарь</h1><p class="page-subtitle">Посмотри, что запланировано на ближайшее время.</p></div><button class="primary-button" data-action="add-task">＋ Запланировать</button></div>
           <div class="panel calendar-panel"><div class="calendar-header"><button class="icon-button" id="prevMonth">‹</button><h2 id="calendarMonth"></h2><button class="icon-button" id="nextMonth">›</button></div><div class="calendar-grid" id="calendarGrid"></div></div>
           <div class="panel upcoming-panel"><div class="panel-heading"><div><h2>Предстоящие задачи</h2><p>Задачи с указанной датой</p></div></div><div class="task-list" id="upcomingTasks"></div></div>
+        </section>
+
+        <section class="page" id="page-assistant">
+          <div class="page-heading-row"><div><div class="eyebrow">БЕЗ ПЛАТНЫХ API</div><h1>Space Assistant</h1><p class="page-subtitle">Локальный помощник для планирования. Работает прямо в браузере.</p></div></div>
+          <div class="assistant-layout">
+            <section class="panel assistant-panel">
+              <div class="assistant-intro"><div class="assistant-orb">✦</div><div><h2>Давай разберёмся с делами</h2><p>Я могу показать приоритеты, просроченные задачи и помочь составить план на день. Ответы формируются из твоих данных — интернет и платный ИИ не нужны.</p></div></div>
+              <div class="assistant-suggestions">
+                <button class="assistant-prompt" data-assistant-prompt="Что мне сделать в первую очередь?">Что сделать в первую очередь?</button>
+                <button class="assistant-prompt" data-assistant-prompt="Покажи просроченные задачи">Покажи просроченные задачи</button>
+                <button class="assistant-prompt" data-assistant-prompt="Составь план на сегодня">Составь план на сегодня</button>
+                <button class="assistant-prompt" data-assistant-prompt="Как продвигаются мои проекты?">Как продвигаются проекты?</button>
+              </div>
+              <div class="assistant-messages" id="assistantMessages" aria-live="polite"><div class="assistant-message assistant-message-bot"><strong>Space Assistant</strong><p>Привет! Выбери вопрос выше или напиши свой. Я помогу навести порядок в планах.</p></div></div>
+              <form class="assistant-form" id="assistantForm"><input id="assistantInput" maxlength="240" autocomplete="off" placeholder="Например: что у меня самое срочное?" aria-label="Сообщение помощнику"><button class="primary-button" type="submit">Отправить</button></form>
+              <p class="assistant-disclaimer">Работает локально по простым правилам. Не является генеративным ИИ и не отправляет твои данные на сервер.</p>
+            </section>
+          </div>
         </section>
 
         <section class="page" id="page-settings">
