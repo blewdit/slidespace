@@ -27,11 +27,35 @@ function loadData() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (!saved) return cloneDefaults();
     const parsed = JSON.parse(saved);
+    const validItems = value => Array.isArray(value)
+      ? value.filter(item => item && typeof item === "object" && typeof item.title === "string")
+      : [];
     return {
-      tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
-      projects: Array.isArray(parsed.projects) ? parsed.projects : [],
-      notes: Array.isArray(parsed.notes) ? parsed.notes : [],
-      workspace: typeof parsed.workspace === "string" ? parsed.workspace : "Моё пространство"
+      tasks: validItems(parsed.tasks).map(task => ({
+        ...task,
+        id: String(task.id || createId("task")),
+        title: task.title.slice(0, 80),
+        description: String(task.description || ""),
+        priority: ["low", "medium", "high"].includes(task.priority) ? task.priority : "medium",
+        date: /^\\d{4}-\\d{2}-\\d{2}$/.test(task.date || "") ? task.date : "",
+        done: Boolean(task.done)
+      })),
+      projects: validItems(parsed.projects).map((project, index) => ({
+        ...project,
+        id: String(project.id || createId("project")),
+        title: project.title.slice(0, 80),
+        description: String(project.description || ""),
+        progress: Math.max(0, Math.min(100, Number(project.progress) || 0)),
+        color: Number.isInteger(project.color) ? ((project.color % 3) + 3) % 3 : index % 3
+      })),
+      notes: validItems(parsed.notes).map(note => ({
+        ...note,
+        id: String(note.id || createId("note")),
+        title: note.title.slice(0, 80),
+        description: String(note.description || ""),
+        createdAt: Number(note.createdAt) || Date.now()
+      })),
+      workspace: typeof parsed.workspace === "string" ? parsed.workspace.slice(0, 28) : "Моё пространство"
     };
   } catch (error) {
     console.warn("Не удалось прочитать сохранённые данные:", error);
@@ -42,7 +66,14 @@ function loadData() {
 let appData = loadData();
 
 function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    return true;
+  } catch (error) {
+    console.error("Не удалось сохранить данные SlideSpace:", error);
+    window.dispatchEvent(new CustomEvent("slidespace:storage-error"));
+    return false;
+  }
 }
 
 function createId(prefix) {
