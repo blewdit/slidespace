@@ -37,7 +37,7 @@ function loadData() {
         title: task.title.slice(0, 80),
         description: String(task.description || ""),
         priority: ["low", "medium", "high"].includes(task.priority) ? task.priority : "medium",
-        date: /^\\d{4}-\\d{2}-\\d{2}$/.test(task.date || "") ? task.date : "",
+        date: /^\d{4}-\d{2}-\d{2}$/.test(task.date || "") ? task.date : "",
         done: Boolean(task.done)
       })),
       projects: validItems(parsed.projects).map((project, index) => ({
