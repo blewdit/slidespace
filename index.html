@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0e13">
+  <title>SlideSpace — твоё пространство</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard" aria-label="SlideSpace — главная">
+        <span class="brand-mark">S</span><span class="brand-name">SlideSpace</span>
+      </a>
+      <div class="workspace-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <nav class="navigation" aria-label="Основная навигация">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span>Главная</button>
+        <button class="nav-item" data-page="tasks"><span class="nav-icon">☑</span>Задачи<span class="nav-count" id="navTaskCount">0</span></button>
+        <button class="nav-item" data-page="projects"><span class="nav-icon">▦</span>Проекты</button>
+        <button class="nav-item" data-page="notes"><span class="nav-icon">▤</span>Заметки</button>
+        <button class="nav-item" data-page="calendar"><span class="nav-icon">▦</span>Календарь</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Настройки</button>
+      <div class="profile-card">
+        <div class="avatar">U</div>
+        <div class="profile-copy"><strong id="profileName">Моё пространство</strong><small>Личный аккаунт</small></div>
+        <span class="profile-menu">···</span>
+      </div>
+      <div class="sidebar-footer">СОЗДАНО ДЛЯ ТВОИХ ИДЕЙ <span>✦</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">☰</button>
+        <div class="breadcrumb"><span>SlideSpace</span><b>/</b><strong id="breadcrumbCurrent">Главная</strong></div>
+        <div class="topbar-right">
+          <span class="date-label" id="currentDate"></span>
+          <button class="icon-button" id="quickAdd" aria-label="Добавить задачу" title="Быстро добавить задачу">＋</button>
+          <div class="avatar avatar-small">U</div>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-row">
+            <div><div class="eyebrow"><span class="eyebrow-dot"></span>ТВОЁ ПРОСТРАНСТВО</div><h1 id="welcomeTitle">С возвращением!</h1><p class="page-subtitle">Собери мысли, планы и идеи в одном месте.</p></div>
+            <button class="primary-button" data-action="add-task"><span>＋</span> Новая задача</button>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Всего задач</span><span class="stat-icon purple">☷</span></div><strong id="statTotal">0</strong><small>В твоём пространстве</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Выполнено</span><span class="stat-icon green">✓</span></div><strong id="statDone">0</strong><small>Уже можно вычеркнуть</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Проекты</span><span class="stat-icon blue">▦</span></div><strong id="statProjects">0</strong><small>Идеи в движении</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Прогресс</span><span class="stat-icon orange">↗</span></div><strong id="statProgress">0%</strong><small>Выполненные задачи</small><div class="progress-track"><span id="progressBar"></span></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <section class="panel">
+              <div class="panel-heading"><div><h2>Ближайшие задачи</h2><p>Маленькие шаги приводят к большому результату</p></div><button class="text-button" data-page="tasks">Все задачи <span>→</span></button></div>
+              <div class="task-list" id="dashboardTasks"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading"><div><h2>Твои проекты</h2><p>То, над чем ты сейчас работаешь</p></div><button class="text-button" data-page="projects">Все проекты <span>→</span></button></div>
+              <div class="mini-project-list" id="dashboardProjects"></div>
+            </section>
+          </div>
+          <section class="quote-card"><div class="quote-star">✦</div><div><strong>Не обязательно делать всё сразу.</strong><p>Выбери одну важную задачу и начни с неё. Остальное подождёт.</p></div><span class="quote-decoration">✳</span></section>
+        </section>
+
+        <section class="page" id="page-tasks">
+          <div class="page-heading-row"><div><div class="eyebrow">ПЛАНИРОВАНИЕ</div><h1>Мои задачи</h1><p class="page-subtitle">Держи фокус на том, что действительно важно.</p></div><button class="primary-button" data-action="add-task">＋ Добавить задачу</button></div>
+          <div class="toolbar"><div class="search-box"><span>⌕</span><input id="taskSearch" type="search" placeholder="Найти задачу..."></div><select id="taskFilter" aria-label="Фильтр задач"><option value="all">Все задачи</option><option value="active">Активные</option><option value="done">Выполненные</option></select></div>
+          <div class="panel task-panel"><div class="panel-heading"><div><h2 id="taskListTitle">Все задачи</h2><p id="taskListSubtitle">Твои планы на каждый день</p></div><span class="subtle-count" id="taskCount">0 задач</span></div><div class="task-list full-task-list" id="allTasks"></div></div>
+        </section>
+
+        <section class="page" id="page-projects">
+          <div class="page-heading-row"><div><div class="eyebrow">ТВОИ ИДЕИ</div><h1>Проекты</h1><p class="page-subtitle">Большие цели начинаются с первого шага.</p></div><button class="primary-button" data-action="add-project">＋ Новый проект</button></div>
+          <div class="project-grid" id="projectGrid"></div>
+        </section>
+
+        <section class="page" id="page-notes">
+          <div class="page-heading-row"><div><div class="eyebrow">МЫСЛИ И ИДЕИ</div><h1>Заметки</h1><p class="page-subtitle">Сохраняй всё, что не хочешь забыть.</p></div><button class="primary-button" data-action="add-note">＋ Новая заметка</button></div>
+          <div class="notes-grid" id="notesGrid"></div>
+        </section>
+
+        <section class="page" id="page-calendar">
+          <div class="page-heading-row"><div><div class="eyebrow">ТВОЙ РИТМ</div><h1>Календарь</h1><p class="page-subtitle">Посмотри, что запланировано на ближайшее время.</p></div><button class="primary-button" data-action="add-task">＋ Запланировать</button></div>
+          <div class="panel calendar-panel"><div class="calendar-header"><button class="icon-button" id="prevMonth">‹</button><h2 id="calendarMonth"></h2><button class="icon-button" id="nextMonth">›</button></div><div class="calendar-grid" id="calendarGrid"></div></div>
+          <div class="panel upcoming-panel"><div class="panel-heading"><div><h2>Предстоящие задачи</h2><p>Задачи с указанной датой</p></div></div><div class="task-list" id="upcomingTasks"></div></div>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-heading-row"><div><div class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</div><h1>Настройки</h1><p class="page-subtitle">Настрой SlideSpace под себя.</p></div></div>
+          <div class="panel settings-panel"><div class="setting-row"><div><strong>Имя пространства</strong><p>Как будет называться твой профиль в приложении.</p></div><input id="workspaceInput" class="setting-input" maxlength="28" placeholder="Моё пространство"></div><div class="setting-row"><div><strong>Тема оформления</strong><p>Сейчас используется тёмная тема.</p></div><span class="theme-pill"><span></span>Тёмная</span></div><div class="setting-row"><div><strong>Хранение данных</strong><p>Задачи, проекты и заметки сохраняются в этом браузере.</p></div><span class="storage-status">● Локально</span></div><div class="setting-row danger-row"><div><strong>Сбросить данные</strong><p>Удалить созданные задачи, проекты и заметки.</p></div><button class="danger-button" id="resetData">Сбросить данные</button></div></div>
+        </section>
+      </div>
+      <footer class="main-footer"><span>SlideSpace <b>·</b> Твоё пространство для идей</span><span>Сделано с вниманием <i>✦</i></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top"><div><div class="eyebrow" id="modalEyebrow">НОВАЯ ЗАПИСЬ</div><h2 id="modalTitle">Добавить задачу</h2></div><button class="icon-button close-modal" id="closeModal" aria-label="Закрыть">×</button></div>
+      <form id="itemForm">
+        <label class="form-field"><span id="titleLabel">Название</span><input id="itemTitle" maxlength="80" required placeholder="Например, закончить макет"></label>
+        <label class="form-field" id="descriptionField"><span>Описание</span><textarea id="itemDescription" rows="3" maxlength="400" placeholder="Добавь немного деталей..."></textarea></label>
+        <div class="form-row" id="taskOptions"><label class="form-field"><span>Приоритет</span><select id="itemPriority"><option value="low">Низкий</option><option value="medium" selected>Средний</option><option value="high">Высокий</option></select></label><label class="form-field"><span>Срок</span><input id="itemDate" type="date"></label></div>
+        <div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">Отмена</button><button type="submit" class="primary-button" id="saveItem">Сохранить</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/storage.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
