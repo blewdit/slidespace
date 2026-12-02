@@ -1,0 +1,7 @@
+/* Release enhancements */
+.backup-actions{display:flex;gap:8px;flex-wrap:wrap}
+.backup-row .secondary-button{white-space:nowrap}
+@media(max-width:760px){
+  .backup-row{align-items:flex-start!important;flex-direction:column;gap:14px}
+  .backup-actions{width:100%}
+}
