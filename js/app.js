@@ -160,7 +160,9 @@ document.addEventListener("click", event => {
     const task = appData.tasks.find(item => item.id === id);
     if (task) { task.done = !task.done; saveData(); renderAll(); }
   }
-  if (name === "edit-task") openModal("task", id);\n  if (name === "edit-project") openModal("project", id);\n  if (name === "edit-note") openModal("note", id);
+  if (name === "edit-task") openModal("task", id);
+  if (name === "edit-project") openModal("project", id);
+  if (name === "edit-note") openModal("note", id);
   if (name === "delete-task" && confirm("Удалить эту задачу?")) { appData.tasks = appData.tasks.filter(item => item.id !== id); saveData(); renderAll(); showToast("Задача удалена"); }
   if (name === "delete-project" && confirm("Удалить этот проект?")) { appData.projects = appData.projects.filter(item => item.id !== id); saveData(); renderAll(); showToast("Проект удалён"); }
   if (name === "delete-note" && confirm("Удалить эту заметку?")) { appData.notes = appData.notes.filter(item => item.id !== id); saveData(); renderAll(); showToast("Заметка удалена"); }
