@@ -122,7 +122,8 @@ function saveItem(event) {
     if (editingId) Object.assign(appData.notes.find(item => item.id === editingId), values);
     else appData.notes.unshift({ id: createId("note"), ...values });
   }
-  const wasEditing = Boolean(editingId);\n  saveData(); closeModal(); renderAll(); showToast(wasEditing ? "Изменения сохранены" : "Добавлено!");
+  const wasEditing = Boolean(editingId);
+  saveData(); closeModal(); renderAll(); showToast(wasEditing ? "Изменения сохранены" : "Добавлено!");
 }
 function renderCalendar() {
   const year = calendarDate.getFullYear(), month = calendarDate.getMonth();
