@@ -184,3 +184,63 @@ $("#resetData").addEventListener("click", () => {
 document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
 updateDate();
 renderAll();
+
+
+function assistantReply(rawQuestion) {
+  const question = rawQuestion.toLowerCase();
+  const today = todayISO();
+  const active = appData.tasks.filter(task => !task.done);
+  const overdue = active.filter(task => task.date && task.date < today);
+  const dueToday = active.filter(task => task.date === today);
+  const upcoming = active.filter(task => task.date && task.date > today).sort((a,b) => a.date.localeCompare(b.date));
+  const high = active.filter(task => task.priority === "high");
+  const taskLine = task => "• " + task.title + (task.date ? " — " + formatDate(task.date) : " — без срока");
+  if (/просроч|опозд|долг/.test(question)) {
+    return overdue.length ? "Вот задачи, срок которых уже прошёл:\n" + overdue.map(taskLine).join("\n") + "\n\nНачни с самой важной и при необходимости перенеси срок." : "Просроченных активных задач нет. Отлично — можно сосредоточиться на текущих планах.";
+  }
+  if (/проект|прогресс/.test(question)) {
+    return appData.projects.length ? "Текущие проекты:\n" + appData.projects.map(p => "• " + p.title + " — " + (Number(p.progress)||0) + "%").join("\n") + "\n\nВыбери один проект и определи следующий конкретный шаг." : "Пока проектов нет. Создай первый проект, чтобы собрать связанные задачи вместе.";
+  }
+  if (/сегодня|план на день|план на сегодня/.test(question)) {
+    const list = [...high, ...dueToday.filter(t => !high.includes(t))].slice(0,5);
+    return "План на сегодня:\n" + (list.length ? list.map(taskLine).join("\n") : "• Выбери одну небольшую задачу и выдели время на её выполнение.") + (overdue.length ? "\n\nТакже обрати внимание на просроченные задачи: " + overdue.length + "." : "") + "\n\nНе перегружай день: лучше выполнить несколько важных дел, чем составить нереалистичный список.";
+  }
+  if (/перв|важн|приоритет|сроч/.test(question)) {
+    const ranked = [...high, ...dueToday.filter(t => !high.includes(t)), ...active.filter(t => t.priority !== "high" && t.date !== today && !overdue.includes(t))];
+    return ranked.length ? "Я бы начал в таком порядке:\n" + ranked.slice(0,5).map((t,i) => (i+1)+". "+taskLine(t)+(t.priority==="high"?" [высокий приоритет]":"")).join("\n") + "\n\nЭто подсказка по срокам и приоритетам — окончательный выбор за тобой." : "Активных задач пока нет. Отличный момент добавить следующую цель.";
+  }
+  if (/задач|дела|сколько/.test(question)) {
+    return "Сейчас у тебя " + active.length + " активных задач, " + appData.tasks.filter(t=>t.done).length + " выполненных и " + overdue.length + " просроченных. " + (upcoming.length ? "Ближайшая по сроку: " + upcoming[0].title + "." : "Задач с будущим сроком нет.");
+  }
+  if (/привет|здравств|хай/.test(question)) return "Привет! Я локальный помощник SlideSpace. Могу разобрать приоритеты, сроки, проекты и помочь составить план.";
+  return "Я пока умею анализировать задачи и проекты по простым правилам. Попробуй спросить: «Что сделать в первую очередь?», «Покажи просроченные задачи», «Составь план на сегодня» или «Как продвигаются проекты?»";
+}
+function addAssistantMessage(text, kind) {
+  const item = document.createElement("div");
+  item.className = "assistant-message " + (kind === "user" ? "assistant-message-user" : "assistant-message-bot");
+  const label = document.createElement("strong");
+  label.textContent = kind === "user" ? "Ты" : "Space Assistant";
+  const body = document.createElement("p");
+  body.textContent = text;
+  item.append(label, body);
+  $("#assistantMessages").append(item);
+  item.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function askAssistant(text) {
+  const question = String(text || "").trim();
+  if (!question) return;
+  addAssistantMessage(question, "user");
+  addAssistantMessage(assistantReply(question), "bot");
+}
+
+$("#assistantForm")?.addEventListener("submit", event => {
+  event.preventDefault();
+  const input = $("#assistantInput");
+  askAssistant(input.value);
+  input.value = "";
+  input.focus();
+});
+document.addEventListener("click", event => {
+  const prompt = event.target.closest("[data-assistant-prompt]");
+  if (prompt) askAssistant(prompt.dataset.assistantPrompt);
+});
