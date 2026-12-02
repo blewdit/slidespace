@@ -3,7 +3,7 @@ const pageNames = {
   tasks: "Задачи",
   projects: "Проекты",
   notes: "Заметки",
-  calendar: "Календарь",
+  calendar: "Календарь",\n  assistant: "Помощник",
   settings: "Настройки"
 };
 
