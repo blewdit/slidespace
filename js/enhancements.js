@@ -51,6 +51,10 @@
     document.querySelector("#backupFile").click();
   });
 
+  window.addEventListener("slidespace:storage-error", () => {
+    if (typeof showToast === "function") showToast("Не удалось сохранить данные. Проверь хранилище браузера.");
+  });
+
   document.querySelector("#backupFile").addEventListener("change", async event => {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -89,8 +93,12 @@
         workspace: cleanText(source.workspace || "Моё пространство").slice(0, 28)
       };
       if (!confirm("Восстановить эту копию? Текущие данные в этом браузере будут заменены.")) return;
+      const previousData = appData;
       appData = next;
-      saveData();
+      if (!saveData()) {
+        appData = previousData;
+        throw new Error("Браузер не смог сохранить данные. Освободи место в хранилище и попробуй снова.");
+      }
       renderAll();
       const workspace = document.querySelector("#workspaceInput");
       if (workspace) workspace.value = appData.workspace;
